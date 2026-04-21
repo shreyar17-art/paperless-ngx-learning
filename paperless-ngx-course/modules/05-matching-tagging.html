@@ -1,0 +1,132 @@
+<section class="module" id="module-5">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">The <span class="text-accent underline">Smart Librarian</span></h1>
+      <p class="hero-subtitle">How Paperless-ngx organizes your documents so you don't have to.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">Matching Models</h2>
+        <p>Imagine a librarian who recognizes your handwriting. Paperless has several "matching" rules. It can look for specific words (Any, All, Exact) or use its "AI brain" to guess the category based on where you've filed similar things before.</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">Machine Learning</h2>
+        <p>The "Neural" matching algorithm is like a student who has read every book in the library. Over time, it learns that documents with "Utility Bill" and "Electric" almost always get the "House" tag.</p>
+      </div>
+    </div>
+
+    <!-- Group Chat Animation -->
+    <div class="section-title animate-in">
+      <h3>The Brainstorming Session</h3>
+      <p>Watch how the different filing assistants work together to suggest tags.</p>
+    </div>
+
+    <div class="chat-window animate-in" id="chat-module5">
+      <div class="chat-messages">
+        <div class="chat-message" data-sender="scanner" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-3)">S</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-3)">Document Scanner</span>
+            <p>I found a new document! It's full of text about "Amazon" and "Kindle".</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="rule-genie" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-1)">G</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-1)">Rule Assistant</span>
+            <p>I have a simple rule: if "Amazon" is present, tag it as "Shopping".</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="ai-brain" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-accent)">A</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-accent)">AI Classifier</span>
+            <p>Wait! Based on his past 50 Amazon receipts, this looks 98% like a "Tax Deduction" expense. Should we use that too?</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="librarian" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-2)">L</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-2)">The Librarian</span>
+            <p>Applying both! "Shopping" (by rule) and "Tax" (by AI intuition).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-typing" id="chat-module5-typing" style="display:none">
+        <div class="chat-avatar" id="chat-module5-typing-avatar">?</div>
+        <div class="chat-typing-dots">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+      </div>
+
+      <div class="chat-controls">
+        <button class="btn chat-next-btn">Next Brainstorm</button>
+        <button class="btn btn-secondary chat-all-btn">Play All</button>
+        <button class="btn btn-secondary chat-reset-btn">Reset</button>
+        <span class="chat-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>The AI Hand-off</h3>
+      <p>Classification isn't magic — it's a call to a specialized "brain" model.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/views.py (logic)</span>
+        <pre><code>
+<span class="code-line"><span class="code-keyword">from</span> documents.classifier <span class="code-keyword">import</span> load_classifier</span>
+<span class="code-line"></span>
+<span class="code-line">classifier = load_classifier()</span>
+<span class="code-line">suggestions = classifier.predict(document_text)</span>
+<span class="code-line"><span class="code-comment"># suggestions will contain [TagId1, TagId2...]</span></span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">Import the tool that knows how to load our trained "brain"...</p>
+          <p class="tl">Wake up the librarian's assistant (the classifier)...</p>
+          <p class="tl">Give him the text we found earlier and ask him to "predict" where this document belongs!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>Librarian Quiz</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module5">
+      <div class="quiz-question-block"
+           data-correct="option-b"
+           data-explanation-right="Correct. The 'Neural' algorithm is a Machine Learning model that studies your past behavior to predict future tags."
+           data-explanation-wrong="Not quite. 'Exact' matching only works if the words match perfectly. The 'learning' part comes from the Neural algorithm.">
+        <h3 class="quiz-question">Which matching algorithm "learns" from your previous filing habits?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Exact Match</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Neural (Machine Learning)</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Any Word Match</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module5')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module5')">Try Again</button>
+    </div>
+
+  </div>
+</section>

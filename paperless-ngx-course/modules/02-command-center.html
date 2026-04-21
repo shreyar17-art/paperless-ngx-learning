@@ -1,0 +1,145 @@
+<section class="module" id="module-2">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">The <span class="text-accent underline">Command Center</span></h1>
+      <p class="hero-subtitle">How your browser and the server talk to each other across the gap.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">A Tale of Two Cities</h2>
+        <p>Paperless-ngx is actually two applications in one: the <strong>Frontend</strong> (what you see) and the <strong>Backend</strong> (what works the data). They communicate using a shared language called an <span class="term" data-definition="Application Programming Interface — a set of rules that lets two pieces of software talk to each other.">API</span>.</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">The Walkie-Talkie Metaphor</h2>
+        <p>The Frontend (your browser) is like a soldier in the field with a walkie-talkie. It radios the Command Center (the server) with requests: "Send me document #12." The server radios back with the data.</p>
+      </div>
+    </div>
+
+    <!-- Group Chat Animation -->
+    <div class="section-title animate-in">
+      <h3>The Conversation</h3>
+      <p>Listen in on a typical exchange between your browser and the server.</p>
+    </div>
+
+    <div class="chat-window animate-in" id="chat-module2">
+      <div class="chat-messages">
+        <div class="chat-message" data-sender="browser" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-accent)">B</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-accent)">Browser (User)</span>
+            <p>Hey, I just opened the dashboard. Can I have a list of the 10 most recent documents?</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="server" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-3)">S</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-3)">Django Server</span>
+            <p>Checking your ID... confirmed. Let me scan the database for those documents.</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="server" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-3)">S</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-3)">Django Server</span>
+            <p>Here they are! I've formatted them in <span class="term" data-definition="JSON is a standard text format for data that is easy for computers to read and write.">JSON</span> so you can easily draw the dashboard.</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="browser" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-accent)">B</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-accent)">Browser (User)</span>
+            <p>Perfect. Drawing the document list with thumbnails now!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-typing" id="chat-module2-typing" style="display:none">
+        <div class="chat-avatar" id="chat-module2-typing-avatar">?</div>
+        <div class="chat-typing-dots">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+      </div>
+
+      <div class="chat-controls">
+        <button class="btn chat-next-btn">Next Message</button>
+        <button class="btn btn-secondary chat-all-btn">Play Conversation</button>
+        <button class="btn btn-secondary chat-reset-btn">Reset</button>
+        <span class="chat-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>The Rules of Engagement</h3>
+      <p>In the backend, we define exactly what "questions" the browser is allowed to ask.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/views.py</span>
+        <pre><code>
+<span class="code-line"><span class="code-keyword">retrieve</span>=extend_schema(</span>
+<span class="code-line">    description=<span class="code-string">"Retrieve a single document"</span>,</span>
+<span class="code-line">    responses={</span>
+<span class="code-line">        <span class="code-number">200</span>: DocumentSerializer(all_fields=<span class="code-keyword">True</span>),</span>
+<span class="code-line">    },</span>
+<span class="code-line">    parameters=[</span>
+<span class="code-line">        OpenApiParameter(name=<span class="code-string">"full_perms"</span>, type=OpenApiTypes.BOOL),</span>
+<span class="code-line">    ],</span>
+<span class="code-line">)</span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">This section handles requests to "fetch" (retrieve) one single document...</p>
+          <p class="tl">If everything goes well (Status 200), package the document data in a standard format (Serializer)...</p>
+          <p class="tl">Allow the browser to ask for "full permissions" details if they need to check who can see the file.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Callout -->
+    <div class="callout callout-info animate-in">
+      <div class="callout-icon">💡</div>
+      <div class="callout-content">
+        <strong class="callout-title">The "Wait" Period</strong>
+        <p>This conversation happens in milliseconds. If it's slow, usually the "Command Center" is busy processing a very large file or the database is taking too long to search.</p>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>Command Center Quiz</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module2">
+      <div class="quiz-question-block"
+           data-correct="option-b"
+           data-explanation-right="Spot on! The Backend (Command Center) handles all data storage and retrieval, while the Browser just displays it."
+           data-explanation-wrong="Not quite. The browser is like the TV screen — it shows the pictures, but the broadcast (the data) comes from the server.">
+        <h3 class="quiz-question">If docuemnts are missing from your screen, but the website is loading fine, which part of the factory should you check first?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Your Internet Browser settings</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>The Backend / Database connection</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Your screen resolution</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module2')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module2')">Try Again</button>
+    </div>
+
+  </div>
+</section>

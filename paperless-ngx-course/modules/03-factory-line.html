@@ -1,0 +1,127 @@
+<section class="module" id="module-3">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">The <span class="text-accent underline">Factory Line</span></h1>
+      <p class="hero-subtitle">Step inside the Consumer's brain to see how documents are disassembled and rebuilt.</p>
+    </div>
+
+    <div class="grid grid-3 stagger-children">
+      <div class="card animate-in">
+        <div class="card-icon">👁️</div>
+        <h3 class="card-title">Parsing</h3>
+        <p>The first station. We crack open the file to see what's inside—is it a PDF, an image, or a text file?</p>
+      </div>
+      <div class="card animate-in">
+        <div class="card-icon">🖼️</div>
+        <h3 class="card-title">Thumbnailing</h3>
+        <p>We take a "passport photo" of the first page so you can recognize it at a glance in your library.</p>
+      </div>
+      <div class="card animate-in">
+        <div class="card-icon">📜</div>
+        <h3 class="card-title">Extraction</h3>
+        <p>The most important part. We "listen" to the document and write down every word we hear into a text record.</p>
+      </div>
+    </div>
+
+    <!-- Data Flow Animation -->
+    <div class="section-title animate-in">
+      <h3>The Processing Loop</h3>
+      <p>Watch as the Consumer Worker moves a document through each specialized station.</p>
+    </div>
+
+    <div class="flow-animation animate-in" data-steps='[
+      {"highlight":"flow-m3-actor-1","label":"The Consumer starts with the raw input file."},
+      {"highlight":"flow-m3-actor-2","label":"The Parser station extracts the text and metadata.","packet":true,"from":"m3-actor-1","to":"m3-actor-2"},
+      {"highlight":"flow-m3-actor-3","label":"The Thumbnailer station creates a preview image.","packet":true,"from":"m3-actor-2","to":"m3-actor-3"},
+      {"highlight":"flow-m3-actor-4","label":"Finally, all data is packaged and sent to the Database.","packet":true,"from":"m3-actor-3","to":"m3-actor-4"}
+    ]'>
+      <div class="flow-actors">
+        <div class="flow-actor" id="flow-m3-actor-1">
+          <div class="flow-actor-icon">📄</div>
+          <span>Input File</span>
+        </div>
+        <div class="flow-actor" id="flow-m3-actor-2">
+          <div class="flow-actor-icon">🔍</div>
+          <span>Parser</span>
+        </div>
+        <div class="flow-actor" id="flow-m3-actor-3">
+          <div class="flow-actor-icon">📸</div>
+          <span>Thumbnailer</span>
+        </div>
+        <div class="flow-actor" id="flow-m3-actor-4">
+          <div class="flow-actor-icon">🗄️</div>
+          <span>Database</span>
+        </div>
+      </div>
+      <div class="flow-packet" id="flow-packet-m3"></div>
+      <div class="flow-step-label" id="flow-label-m3">Click "Next Step" to start processing</div>
+      <div class="flow-controls">
+        <button class="btn flow-next-btn">Next Step</button>
+        <button class="btn btn-secondary flow-reset-btn">Reset Factory</button>
+        <span class="flow-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>Under the Hood</h3>
+      <p>This is where the manual labor happens in <code>consumer.py</code>.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/consumer.py</span>
+        <pre><code>
+<span class="code-line">document_parser.parse(</span>
+<span class="code-line">    self.working_copy, mime_type, produce_archive=produce_archive,</span>
+<span class="code-line">)</span>
+<span class="code-line">thumbnail = document_parser.get_thumbnail(</span>
+<span class="code-line">    self.working_copy, mime_type,</span>
+<span class="code-line">)</span>
+<span class="code-line">text = document_parser.get_text()</span>
+<span class="code-line">date = document_parser.get_date()</span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">Run the main "read" operation on the file copy...</p>
+          <p class="tl">Ask the specialist to generate a small preview image based on the file type...</p>
+          <p class="tl">Grab all the words that were found during the read...</p>
+          <p class="tl">Try to spot a date anywhere on the page (like a receipt date).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>Troubleshooting the Factory</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module3">
+      <div class="quiz-question-block"
+           data-correct="option-a"
+           data-explanation-right="Exactly! If the thumbnailer fails, you might see the file in your list, but it will have a generic icon instead of a preview image."
+           data-explanation-wrong="Not quite. If parsing fails, the entire document journey usually stops. A generic icon means everything worked *except* the thumbnailer.">
+        <h3 class="quiz-question">You see your document in Paperless, but it has a generic "broken image" icon instead of a preview. Which "station" likely failed?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Thumbnailing</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Parsing</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Database Saving</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module3')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module3')">Try Again</button>
+    </div>
+
+  </div>
+</section>

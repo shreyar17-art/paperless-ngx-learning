@@ -1,0 +1,133 @@
+<section class="module" id="module-6">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">Automating <span class="text-accent underline">Everything</span></h1>
+      <p class="hero-subtitle">The final step: turning your factory into a self-driving machine.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">The Digital Butler</h2>
+        <p>A <span class="term" data-definition="A set of automated steps that run when certain conditions are met — like an 'If This Then That' rule for your files.">Workflow</span> is like a butler who knows exactly how you like your mail organized. He checks every incoming letter and says, "Ah, an electricity bill! I'll put this in the House folder and mark it as Urgent."</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">Triggers</h2>
+        <p>A "Trigger" is the event that makes the butler start moving. Common triggers include a new file landing in a folder, a new email arriving, or even you manually updating a document.</p>
+      </div>
+    </div>
+
+    <!-- Data Flow Animation -->
+    <div class="section-title animate-in">
+      <h3>The Workflow Butler in Action</h3>
+      <p>Watch as a document arrives and triggers a complex set of "chore" instructions.</p>
+    </div>
+
+    <div class="flow-animation animate-in" data-steps='[
+      {"highlight":"flow-m6-actor-1","label":"An email arrives with a &apos;Bank Statement&apos; attachment."},
+      {"highlight":"flow-m6-actor-2","label":"The Workflow Trigger detects the &apos;Bank&apos; keyword.","packet":true,"from":"m6-actor-1","to":"m6-actor-2"},
+      {"highlight":"flow-m6-actor-3","label":"The Butler &apos;overrides&apos; the default settings for this document.","packet":true,"from":"m6-actor-2","to":"m3-actor-3"},
+      {"highlight":"flow-m6-actor-4","label":"The document is filed with the &apos;Finance&apos; tag and assigned to the &apos;Accountant&apos;.","packet":true,"from":"m3-actor-3","to":"flow-m6-actor-4"}
+    ]'>
+      <div class="flow-actors">
+        <div class="flow-actor" id="flow-m6-actor-1">
+          <div class="flow-actor-icon">📧</div>
+          <span>Email Inbox</span>
+        </div>
+        <div class="flow-actor" id="flow-m6-actor-2">
+          <div class="flow-actor-icon">⚡</div>
+          <span>Trigger</span>
+        </div>
+        <div class="flow-actor" id="flow-m6-actor-3">
+          <div class="flow-actor-icon">🤵</div>
+          <span>Workflow Butler</span>
+        </div>
+        <div class="flow-actor" id="flow-m6-actor-4">
+          <div class="flow-actor-icon">📦</div>
+          <span>Final Archive</span>
+        </div>
+      </div>
+      <div class="flow-packet" id="flow-packet-m6"></div>
+      <div class="flow-step-label" id="flow-label-m6">Click "Next Step" to start delegation</div>
+      <div class="flow-controls">
+        <button class="btn flow-next-btn">Next Step</button>
+        <button class="btn btn-secondary flow-reset-btn">Reset Butler</button>
+        <span class="flow-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>The Rules of Delegation</h3>
+      <p>Inside the code, workflows are "plugins" that can change a document's metadata on the fly.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/consumer.py (workflows)</span>
+        <pre><code>
+<span class="code-line">overrides, msg = run_workflows(</span>
+<span class="code-line">    trigger_type=WorkflowTrigger.WorkflowTriggerType.CONSUMPTION,</span>
+<span class="code-line">    document=self.input_doc,</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="code-keyword">if</span> overrides:</span>
+<span class="code-line">    self.metadata.update(overrides)</span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">Check if any "Chore Lists" (Workflows) match this newly arrived document...</p>
+          <p class="tl">Ask the butler for any special instructions (overrides) for this file type...</p>
+          <p class="tl">If the butler has instructions, update the document's record before we save it to the final archive.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Callout -->
+    <div class="callout callout-accent animate-in">
+      <div class="callout-icon">🏆</div>
+      <div class="callout-content">
+        <strong class="callout-title">The Grand Finale!</strong>
+        <p>By understanding how data flows, how the command center talks, and how the butler automates chores, you are now a master of the Paperless-ngx magic factory.</p>
+        <p><strong>Next move:</strong> Try adding a new "Pre-consume" script to your own installation — you now know exactly where it fits in the factory line!</p>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>The Master Supervisor Exam</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module6">
+      <div class="quiz-question-block"
+           data-correct="option-c"
+           data-explanation-right="Exactly! Workflows combined with Triggers give you the 'If This Then That' power over your documents."
+           data-explanation-wrong="Not quite. While a script *could* do this, the built-in, easy way to handle 'if this then that' is using a Workflow.">
+        <h3 class="quiz-question">Which feature would you use to automatically tag every document from 'Amazon' as 'Books'?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>A custom OCR engine</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>A browser extension</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>A Workflow Trigger</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module6')">Final Check</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module6')">Re-examine</button>
+    </div>
+
+    <div class="finish-line animate-in" style="text-align: center; padding: var(--space-12) 0;">
+       <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-4);">Congratulations! 🎉</h2>
+       <p style="color: var(--color-text-muted);">You've completed the Paperless-ngx Masterclass.</p>
+       <a href="#module-1" class="btn" style="margin-top: var(--space-6); display: inline-block;">Back to Start</a>
+    </div>
+
+  </div>
+</section>

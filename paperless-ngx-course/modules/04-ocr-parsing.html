@@ -1,0 +1,111 @@
+<section class="module" id="module-4">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">Reading the <span class="text-accent underline">Unreadable</span></h1>
+      <p class="hero-subtitle">How Paperless-ngx turns pictures into searchable words using OCR.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">Pixels vs. Words</h2>
+        <p>When you scan a paper, your computer sees a grid of dots (pixels). <span class="term" data-definition="Optical Character Recognition — the process of identifying printed or handwritten characters in images.">OCR</span> is the "magnifying glass" that looks at those dots and says, "Wait, that's not just a smudge, that's an 'A'!"</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">The Archive</h2>
+        <p>If you scan a file, Paperless often creates a new, searchable PDF. This "Archive" version lives alongside your original image, giving you the best of both worlds: the original "photo" and the searchable "text."</p>
+      </div>
+    </div>
+
+    <!-- Drag and Drop -->
+    <div class="section-title animate-in">
+      <h3>The Choice: To OCR or Not?</h3>
+      <p>Paperless is smart enough to know when to bring out the magnifying glass. Match the file type to the correct action.</p>
+    </div>
+
+    <div class="dnd-container animate-in" id="dnd-module4">
+      <div class="dnd-chips">
+        <div class="dnd-chip" draggable="true" data-answer="ocr">OCR Required</div>
+        <div class="dnd-chip" draggable="true" data-answer="extract">Text Extraction Only</div>
+        <div class="dnd-chip" draggable="true" data-answer="none">No Action Needed</div>
+      </div>
+      <div class="dnd-zones">
+        <div class="dnd-zone" data-correct="ocr">
+          <p class="dnd-zone-label">A scanned photo of a receipt (JPG)</p>
+          <div class="dnd-zone-target">Drop here</div>
+        </div>
+        <div class="dnd-zone" data-correct="extract">
+          <p class="dnd-zone-label">A digital PDF from your bank</p>
+          <div class="dnd-zone-target">Drop here</div>
+        </div>
+        <div class="dnd-zone" data-correct="none">
+          <p class="dnd-zone-label">A plain text file (TXT)</p>
+          <div class="dnd-zone-target">Drop here</div>
+        </div>
+      </div>
+      <div class="dnd-controls">
+        <button class="btn" onclick="checkDnD('dnd-module4')">Check Matches</button>
+        <button class="btn btn-secondary" onclick="resetDnD('dnd-module4')">Reset</button>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>The Decision Logic</h3>
+      <p>Here's how the code decides if it needs to generate a new searchable version.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/consumer.py</span>
+        <pre><code>
+<span class="code-line"><span class="code-keyword">if</span> mime_type.startswith(<span class="code-string">"image/"</span>):</span>
+<span class="code-line">    <span class="code-keyword">return</span> <span class="code-keyword">True</span>  <span class="code-comment"># Image document needs archive</span></span>
+<span class="code-line"><span class="code-keyword">if</span> mime_type == <span class="code-string">"application/pdf"</span>:</span>
+<span class="code-line">    text = extract_pdf_text(document_path)</span>
+<span class="code-line">    <span class="code-keyword">if</span> text <span class="code-keyword">is</span> <span class="code-keyword">None</span> <span class="code-keyword">or</span> len(text) &lt;= PDF_TEXT_MIN_LENGTH:</span>
+<span class="code-line">        <span class="code-keyword">return</span> <span class="code-keyword">True</span>  <span class="code-comment"># Scanned PDF needs archive</span></span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">If the file is definitely just a picture (like a photo or scan)...</p>
+          <p class="tl">...then yes, we must create a searchable version!</p>
+          <p class="tl">If it's already a PDF, try to "read" the text directly...</p>
+          <p class="tl">If there is very little text found (meaning it's probably just a scan of a page), then we need to run OCR anyway.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>OCR Mastery Quiz</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module4">
+      <div class="quiz-question-block"
+           data-correct="option-c"
+           data-explanation-right="Exactly. Paperless detects those as 'scanned PDFs' because they have very little actual text inside them, triggering the OCR process."
+           data-explanation-wrong="Not quite. Even if it's already a PDF, Paperless checks if there's enough 'real' text inside. If not, it assumes it's a scan and runs OCR.">
+        <h3 class="quiz-question">Why does Paperless run OCR on some PDFs but not others?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>It runs OCR on every single PDF just to be safe.</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>It only runs OCR if the file size is very large.</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>It checks if the PDF has more than a minimum amount of "direct" text.</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module4')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module4')">Try Again</button>
+    </div>
+
+  </div>
+</section>

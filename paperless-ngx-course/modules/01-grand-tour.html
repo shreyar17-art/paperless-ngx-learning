@@ -1,0 +1,119 @@
+<section class="module" id="module-1">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">Inside the Magic <span class="text-accent underline">Document Factory</span></h1>
+      <p class="hero-subtitle">Paperless-ngx isn't just a website — it's a tireless factory worker that never sleeps.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">The "Conveyor Belt" Experience</h2>
+        <p>Imagine a factory. You drop a physical box at one end, and it magically gets scanned, labeled, and filed into a digital folder at the other end. That's the heart of Paperless-ngx.</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">Why Care?</h2>
+        <p>When you understand the checkpoints your document passes through, you'll know exactly where to look if a file doesn't show up or if the "magic" fails. You become the factory supervisor, not just a bystander.</p>
+      </div>
+    </div>
+
+    <!-- Data Flow Animation -->
+    <div class="section-title animate-in">
+      <h3>The Document Journey</h3>
+      <p>Follow a file from the moment it lands on the "factory floor."</p>
+    </div>
+    
+    <div class="flow-animation animate-in" data-steps='[
+      {"highlight":"flow-actor-1","label":"A PDF lands in the &apos;consume&apos; folder (or your email)."},
+      {"highlight":"flow-actor-2","label":"The Consumer Worker wakes up and picks up the file.","packet":true,"from":"actor-1","to":"actor-2"},
+      {"highlight":"flow-actor-3","label":"The Database records that a new task has started.","packet":true,"from":"actor-2","to":"actor-3"},
+      {"highlight":"flow-actor-4","label":"The File is moved to permanent storage after successful processing.","packet":true,"from":"actor-2","to":"actor-4"}
+    ]'>
+      <div class="flow-actors">
+        <div class="flow-actor" id="flow-actor-1">
+          <div class="flow-actor-icon">📂</div>
+          <span>Consume Folder</span>
+        </div>
+        <div class="flow-actor" id="flow-actor-2">
+          <div class="flow-actor-icon">👷</div>
+          <span>Consumer Worker</span>
+        </div>
+        <div class="flow-actor" id="flow-actor-3">
+          <div class="flow-actor-icon">🗄️</div>
+          <span>Database</span>
+        </div>
+        <div class="flow-actor" id="flow-actor-4">
+          <div class="flow-actor-icon">🔒</div>
+          <span>Storage</span>
+        </div>
+      </div>
+      <div class="flow-packet" id="flow-packet"></div>
+      <div class="flow-step-label" id="flow-label">Click "Next Step" to begin trace</div>
+      <div class="flow-controls">
+        <button class="btn flow-next-btn">Next Step</button>
+        <button class="btn btn-secondary flow-reset-btn">Restart Journey</button>
+        <span class="flow-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3 id="intro-to-workers">Meeting the Foreman</h3>
+      <p>In the code, the <code>Consumer</code> is the main character who coordinates every move.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/consumer.py</span>
+        <pre><code>
+<span class="code-line"><span class="code-keyword">with</span> parser_class() <span class="code-keyword">as</span> document_parser:</span>
+<span class="code-line">    document_parser.configure(</span>
+<span class="code-line">        ParserContext(mailrule_id=self.input_doc.mailrule_id),</span>
+<span class="code-line">    )</span>
+<span class="code-line">    self._send_progress(</span>
+<span class="code-line">        <span class="code-number">20</span>, <span class="code-number">100</span>, ProgressStatusOptions.WORKING,</span>
+<span class="code-line">        ConsumerStatusShortMessage.PARSING_DOCUMENT,</span>
+<span class="code-line">    )</span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">Find the right "specialist" (parser) to read this specific file type...</p>
+          <p class="tl">Tell the specialist who sent this (e.g., set the email rule ID)...</p>
+          <p class="tl">Update the <span class="term" data-definition="The user interface you see in your browser.">frontend</span> so the user can see we're 20% finished!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>Factory Floor Check-in</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module1">
+      <div class="quiz-question-block"
+           data-correct="option-b"
+           data-explanation-right="Exactly! The Consumer Worker is the Orchestrator that manages the entire lifecycle of a document."
+           data-explanation-wrong="Not quite. While the database stores info, it doesn't 'pick up' the physical file. The Consumer does that.">
+        <h3 class="quiz-question">Who is responsible for picking up a file from the 'consume' folder and starting the journey?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>The Database</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>The Consumer Worker</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>The Browser</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module1')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module1')">Try Again</button>
+    </div>
+
+  </div>
+</section>

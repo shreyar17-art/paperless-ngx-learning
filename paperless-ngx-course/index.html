@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paperless-ngx: Inside the Magic Document Factory</title>
+
+  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --color-accent:       #2A7B9B;
+      --color-accent-hover: #1F6280;
+      --color-accent-light: #E4F2F7;
+      --color-accent-muted: #5A9DB8;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <span class="nav-title">Paperless-ngx: Inside the Magic Factory</span>
+      <div class="nav-dots" id="nav-dots" role="tablist">
+        <button class="nav-dot" data-target="module-1" data-tooltip="The Grand Tour" role="tab" aria-label="Module 1: The Grand Tour"></button>
+        <button class="nav-dot" data-target="module-2" data-tooltip="The Command Center" role="tab" aria-label="Module 2: The Command Center"></button>
+        <button class="nav-dot" data-target="module-3" data-tooltip="The Factory Line" role="tab" aria-label="Module 3: The Factory Line"></button>
+        <button class="nav-dot" data-target="module-4" data-tooltip="Reading the Unreadable" role="tab" aria-label="Module 4: Reading the Unreadable"></button>
+        <button class="nav-dot" data-target="module-5" data-tooltip="The Smart Librarian" role="tab" aria-label="Module 5: The Smart Librarian"></button>
+        <button class="nav-dot" data-target="module-6" data-tooltip="Automating Everything" role="tab" aria-label="Module 6: Automating Everything"></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+<section class="module" id="module-1">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">Inside the Magic <span class="text-accent underline">Document Factory</span></h1>
+      <p class="hero-subtitle">Paperless-ngx isn't just a website — it's a tireless factory worker that never sleeps.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">The "Conveyor Belt" Experience</h2>
+        <p>Imagine a factory. You drop a physical box at one end, and it magically gets scanned, labeled, and filed into a digital folder at the other end. That's the heart of Paperless-ngx.</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">Why Care?</h2>
+        <p>When you understand the checkpoints your document passes through, you'll know exactly where to look if a file doesn't show up or if the "magic" fails. You become the factory supervisor, not just a bystander.</p>
+      </div>
+    </div>
+
+    <!-- Data Flow Animation -->
+    <div class="section-title animate-in">
+      <h3>The Document Journey</h3>
+      <p>Follow a file from the moment it lands on the "factory floor."</p>
+    </div>
+    
+    <div class="flow-animation animate-in" data-steps='[
+      {"highlight":"flow-actor-1","label":"A PDF lands in the &apos;consume&apos; folder (or your email)."},
+      {"highlight":"flow-actor-2","label":"The Consumer Worker wakes up and picks up the file.","packet":true,"from":"actor-1","to":"actor-2"},
+      {"highlight":"flow-actor-3","label":"The Database records that a new task has started.","packet":true,"from":"actor-2","to":"actor-3"},
+      {"highlight":"flow-actor-4","label":"The File is moved to permanent storage after successful processing.","packet":true,"from":"actor-2","to":"actor-4"}
+    ]'>
+      <div class="flow-actors">
+        <div class="flow-actor" id="flow-actor-1">
+          <div class="flow-actor-icon">📂</div>
+          <span>Consume Folder</span>
+        </div>
+        <div class="flow-actor" id="flow-actor-2">
+          <div class="flow-actor-icon">👷</div>
+          <span>Consumer Worker</span>
+        </div>
+        <div class="flow-actor" id="flow-actor-3">
+          <div class="flow-actor-icon">🗄️</div>
+          <span>Database</span>
+        </div>
+        <div class="flow-actor" id="flow-actor-4">
+          <div class="flow-actor-icon">🔒</div>
+          <span>Storage</span>
+        </div>
+      </div>
+      <div class="flow-packet" id="flow-packet"></div>
+      <div class="flow-step-label" id="flow-label">Click "Next Step" to begin trace</div>
+      <div class="flow-controls">
+        <button class="btn flow-next-btn">Next Step</button>
+        <button class="btn btn-secondary flow-reset-btn">Restart Journey</button>
+        <span class="flow-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3 id="intro-to-workers">Meeting the Foreman</h3>
+      <p>In the code, the <code>Consumer</code> is the main character who coordinates every move.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/consumer.py</span>
+        <pre><code>
+<span class="code-line"><span class="code-keyword">with</span> parser_class() <span class="code-keyword">as</span> document_parser:</span>
+<span class="code-line">    document_parser.configure(</span>
+<span class="code-line">        ParserContext(mailrule_id=self.input_doc.mailrule_id),</span>
+<span class="code-line">    )</span>
+<span class="code-line">    self._send_progress(</span>
+<span class="code-line">        <span class="code-number">20</span>, <span class="code-number">100</span>, ProgressStatusOptions.WORKING,</span>
+<span class="code-line">        ConsumerStatusShortMessage.PARSING_DOCUMENT,</span>
+<span class="code-line">    )</span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">Find the right "specialist" (parser) to read this specific file type...</p>
+          <p class="tl">Tell the specialist who sent this (e.g., set the email rule ID)...</p>
+          <p class="tl">Update the <span class="term" data-definition="The user interface you see in your browser.">frontend</span> so the user can see we're 20% finished!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>Factory Floor Check-in</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module1">
+      <div class="quiz-question-block"
+           data-correct="option-b"
+           data-explanation-right="Exactly! The Consumer Worker is the Orchestrator that manages the entire lifecycle of a document."
+           data-explanation-wrong="Not quite. While the database stores info, it doesn't 'pick up' the physical file. The Consumer does that.">
+        <h3 class="quiz-question">Who is responsible for picking up a file from the 'consume' folder and starting the journey?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>The Database</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>The Consumer Worker</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>The Browser</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module1')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module1')">Try Again</button>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-2">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">The <span class="text-accent underline">Command Center</span></h1>
+      <p class="hero-subtitle">How your browser and the server talk to each other across the gap.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">A Tale of Two Cities</h2>
+        <p>Paperless-ngx is actually two applications in one: the <strong>Frontend</strong> (what you see) and the <strong>Backend</strong> (what works the data). They communicate using a shared language called an <span class="term" data-definition="Application Programming Interface — a set of rules that lets two pieces of software talk to each other.">API</span>.</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">The Walkie-Talkie Metaphor</h2>
+        <p>The Frontend (your browser) is like a soldier in the field with a walkie-talkie. It radios the Command Center (the server) with requests: "Send me document #12." The server radios back with the data.</p>
+      </div>
+    </div>
+
+    <!-- Group Chat Animation -->
+    <div class="section-title animate-in">
+      <h3>The Conversation</h3>
+      <p>Listen in on a typical exchange between your browser and the server.</p>
+    </div>
+
+    <div class="chat-window animate-in" id="chat-module2">
+      <div class="chat-messages">
+        <div class="chat-message" data-sender="browser" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-accent)">B</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-accent)">Browser (User)</span>
+            <p>Hey, I just opened the dashboard. Can I have a list of the 10 most recent documents?</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="server" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-3)">S</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-3)">Django Server</span>
+            <p>Checking your ID... confirmed. Let me scan the database for those documents.</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="server" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-3)">S</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-3)">Django Server</span>
+            <p>Here they are! I've formatted them in <span class="term" data-definition="JSON is a standard text format for data that is easy for computers to read and write.">JSON</span> so you can easily draw the dashboard.</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="browser" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-accent)">B</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-accent)">Browser (User)</span>
+            <p>Perfect. Drawing the document list with thumbnails now!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-typing" id="chat-module2-typing" style="display:none">
+        <div class="chat-avatar" id="chat-module2-typing-avatar">?</div>
+        <div class="chat-typing-dots">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+      </div>
+
+      <div class="chat-controls">
+        <button class="btn chat-next-btn">Next Message</button>
+        <button class="btn btn-secondary chat-all-btn">Play Conversation</button>
+        <button class="btn btn-secondary chat-reset-btn">Reset</button>
+        <span class="chat-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>The Rules of Engagement</h3>
+      <p>In the backend, we define exactly what "questions" the browser is allowed to ask.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/views.py</span>
+        <pre><code>
+<span class="code-line"><span class="code-keyword">retrieve</span>=extend_schema(</span>
+<span class="code-line">    description=<span class="code-string">"Retrieve a single document"</span>,</span>
+<span class="code-line">    responses={</span>
+<span class="code-line">        <span class="code-number">200</span>: DocumentSerializer(all_fields=<span class="code-keyword">True</span>),</span>
+<span class="code-line">    },</span>
+<span class="code-line">    parameters=[</span>
+<span class="code-line">        OpenApiParameter(name=<span class="code-string">"full_perms"</span>, type=OpenApiTypes.BOOL),</span>
+<span class="code-line">    ],</span>
+<span class="code-line">)</span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">This section handles requests to "fetch" (retrieve) one single document...</p>
+          <p class="tl">If everything goes well (Status 200), package the document data in a standard format (Serializer)...</p>
+          <p class="tl">Allow the browser to ask for "full permissions" details if they need to check who can see the file.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Callout -->
+    <div class="callout callout-info animate-in">
+      <div class="callout-icon">💡</div>
+      <div class="callout-content">
+        <strong class="callout-title">The "Wait" Period</strong>
+        <p>This conversation happens in milliseconds. If it's slow, usually the "Command Center" is busy processing a very large file or the database is taking too long to search.</p>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>Command Center Quiz</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module2">
+      <div class="quiz-question-block"
+           data-correct="option-b"
+           data-explanation-right="Spot on! The Backend (Command Center) handles all data storage and retrieval, while the Browser just displays it."
+           data-explanation-wrong="Not quite. The browser is like the TV screen — it shows the pictures, but the broadcast (the data) comes from the server.">
+        <h3 class="quiz-question">If docuemnts are missing from your screen, but the website is loading fine, which part of the factory should you check first?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Your Internet Browser settings</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>The Backend / Database connection</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Your screen resolution</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module2')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module2')">Try Again</button>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-3">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">The <span class="text-accent underline">Factory Line</span></h1>
+      <p class="hero-subtitle">Step inside the Consumer's brain to see how documents are disassembled and rebuilt.</p>
+    </div>
+
+    <div class="grid grid-3 stagger-children">
+      <div class="card animate-in">
+        <div class="card-icon">👁️</div>
+        <h3 class="card-title">Parsing</h3>
+        <p>The first station. We crack open the file to see what's inside—is it a PDF, an image, or a text file?</p>
+      </div>
+      <div class="card animate-in">
+        <div class="card-icon">🖼️</div>
+        <h3 class="card-title">Thumbnailing</h3>
+        <p>We take a "passport photo" of the first page so you can recognize it at a glance in your library.</p>
+      </div>
+      <div class="card animate-in">
+        <div class="card-icon">📜</div>
+        <h3 class="card-title">Extraction</h3>
+        <p>The most important part. We "listen" to the document and write down every word we hear into a text record.</p>
+      </div>
+    </div>
+
+    <!-- Data Flow Animation -->
+    <div class="section-title animate-in">
+      <h3>The Processing Loop</h3>
+      <p>Watch as the Consumer Worker moves a document through each specialized station.</p>
+    </div>
+
+    <div class="flow-animation animate-in" data-steps='[
+      {"highlight":"flow-m3-actor-1","label":"The Consumer starts with the raw input file."},
+      {"highlight":"flow-m3-actor-2","label":"The Parser station extracts the text and metadata.","packet":true,"from":"m3-actor-1","to":"m3-actor-2"},
+      {"highlight":"flow-m3-actor-3","label":"The Thumbnailer station creates a preview image.","packet":true,"from":"m3-actor-2","to":"m3-actor-3"},
+      {"highlight":"flow-m3-actor-4","label":"Finally, all data is packaged and sent to the Database.","packet":true,"from":"m3-actor-3","to":"m3-actor-4"}
+    ]'>
+      <div class="flow-actors">
+        <div class="flow-actor" id="flow-m3-actor-1">
+          <div class="flow-actor-icon">📄</div>
+          <span>Input File</span>
+        </div>
+        <div class="flow-actor" id="flow-m3-actor-2">
+          <div class="flow-actor-icon">🔍</div>
+          <span>Parser</span>
+        </div>
+        <div class="flow-actor" id="flow-m3-actor-3">
+          <div class="flow-actor-icon">📸</div>
+          <span>Thumbnailer</span>
+        </div>
+        <div class="flow-actor" id="flow-m3-actor-4">
+          <div class="flow-actor-icon">🗄️</div>
+          <span>Database</span>
+        </div>
+      </div>
+      <div class="flow-packet" id="flow-packet-m3"></div>
+      <div class="flow-step-label" id="flow-label-m3">Click "Next Step" to start processing</div>
+      <div class="flow-controls">
+        <button class="btn flow-next-btn">Next Step</button>
+        <button class="btn btn-secondary flow-reset-btn">Reset Factory</button>
+        <span class="flow-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>Under the Hood</h3>
+      <p>This is where the manual labor happens in <code>consumer.py</code>.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/consumer.py</span>
+        <pre><code>
+<span class="code-line">document_parser.parse(</span>
+<span class="code-line">    self.working_copy, mime_type, produce_archive=produce_archive,</span>
+<span class="code-line">)</span>
+<span class="code-line">thumbnail = document_parser.get_thumbnail(</span>
+<span class="code-line">    self.working_copy, mime_type,</span>
+<span class="code-line">)</span>
+<span class="code-line">text = document_parser.get_text()</span>
+<span class="code-line">date = document_parser.get_date()</span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">Run the main "read" operation on the file copy...</p>
+          <p class="tl">Ask the specialist to generate a small preview image based on the file type...</p>
+          <p class="tl">Grab all the words that were found during the read...</p>
+          <p class="tl">Try to spot a date anywhere on the page (like a receipt date).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>Troubleshooting the Factory</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module3">
+      <div class="quiz-question-block"
+           data-correct="option-a"
+           data-explanation-right="Exactly! If the thumbnailer fails, you might see the file in your list, but it will have a generic icon instead of a preview image."
+           data-explanation-wrong="Not quite. If parsing fails, the entire document journey usually stops. A generic icon means everything worked *except* the thumbnailer.">
+        <h3 class="quiz-question">You see your document in Paperless, but it has a generic "broken image" icon instead of a preview. Which "station" likely failed?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Thumbnailing</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Parsing</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Database Saving</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module3')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module3')">Try Again</button>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-4">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">Reading the <span class="text-accent underline">Unreadable</span></h1>
+      <p class="hero-subtitle">How Paperless-ngx turns pictures into searchable words using OCR.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">Pixels vs. Words</h2>
+        <p>When you scan a paper, your computer sees a grid of dots (pixels). <span class="term" data-definition="Optical Character Recognition — the process of identifying printed or handwritten characters in images.">OCR</span> is the "magnifying glass" that looks at those dots and says, "Wait, that's not just a smudge, that's an 'A'!"</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">The Archive</h2>
+        <p>If you scan a file, Paperless often creates a new, searchable PDF. This "Archive" version lives alongside your original image, giving you the best of both worlds: the original "photo" and the searchable "text."</p>
+      </div>
+    </div>
+
+    <!-- Drag and Drop -->
+    <div class="section-title animate-in">
+      <h3>The Choice: To OCR or Not?</h3>
+      <p>Paperless is smart enough to know when to bring out the magnifying glass. Match the file type to the correct action.</p>
+    </div>
+
+    <div class="dnd-container animate-in" id="dnd-module4">
+      <div class="dnd-chips">
+        <div class="dnd-chip" draggable="true" data-answer="ocr">OCR Required</div>
+        <div class="dnd-chip" draggable="true" data-answer="extract">Text Extraction Only</div>
+        <div class="dnd-chip" draggable="true" data-answer="none">No Action Needed</div>
+      </div>
+      <div class="dnd-zones">
+        <div class="dnd-zone" data-correct="ocr">
+          <p class="dnd-zone-label">A scanned photo of a receipt (JPG)</p>
+          <div class="dnd-zone-target">Drop here</div>
+        </div>
+        <div class="dnd-zone" data-correct="extract">
+          <p class="dnd-zone-label">A digital PDF from your bank</p>
+          <div class="dnd-zone-target">Drop here</div>
+        </div>
+        <div class="dnd-zone" data-correct="none">
+          <p class="dnd-zone-label">A plain text file (TXT)</p>
+          <div class="dnd-zone-target">Drop here</div>
+        </div>
+      </div>
+      <div class="dnd-controls">
+        <button class="btn" onclick="checkDnD('dnd-module4')">Check Matches</button>
+        <button class="btn btn-secondary" onclick="resetDnD('dnd-module4')">Reset</button>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>The Decision Logic</h3>
+      <p>Here's how the code decides if it needs to generate a new searchable version.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/consumer.py</span>
+        <pre><code>
+<span class="code-line"><span class="code-keyword">if</span> mime_type.startswith(<span class="code-string">"image/"</span>):</span>
+<span class="code-line">    <span class="code-keyword">return</span> <span class="code-keyword">True</span>  <span class="code-comment"># Image document needs archive</span></span>
+<span class="code-line"><span class="code-keyword">if</span> mime_type == <span class="code-string">"application/pdf"</span>:</span>
+<span class="code-line">    text = extract_pdf_text(document_path)</span>
+<span class="code-line">    <span class="code-keyword">if</span> text <span class="code-keyword">is</span> <span class="code-keyword">None</span> <span class="code-keyword">or</span> len(text) &lt;= PDF_TEXT_MIN_LENGTH:</span>
+<span class="code-line">        <span class="code-keyword">return</span> <span class="code-keyword">True</span>  <span class="code-comment"># Scanned PDF needs archive</span></span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">If the file is definitely just a picture (like a photo or scan)...</p>
+          <p class="tl">...then yes, we must create a searchable version!</p>
+          <p class="tl">If it's already a PDF, try to "read" the text directly...</p>
+          <p class="tl">If there is very little text found (meaning it's probably just a scan of a page), then we need to run OCR anyway.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>OCR Mastery Quiz</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module4">
+      <div class="quiz-question-block"
+           data-correct="option-c"
+           data-explanation-right="Exactly. Paperless detects those as 'scanned PDFs' because they have very little actual text inside them, triggering the OCR process."
+           data-explanation-wrong="Not quite. Even if it's already a PDF, Paperless checks if there's enough 'real' text inside. If not, it assumes it's a scan and runs OCR.">
+        <h3 class="quiz-question">Why does Paperless run OCR on some PDFs but not others?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>It runs OCR on every single PDF just to be safe.</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>It only runs OCR if the file size is very large.</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>It checks if the PDF has more than a minimum amount of "direct" text.</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module4')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module4')">Try Again</button>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-5">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">The <span class="text-accent underline">Smart Librarian</span></h1>
+      <p class="hero-subtitle">How Paperless-ngx organizes your documents so you don't have to.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">Matching Models</h2>
+        <p>Imagine a librarian who recognizes your handwriting. Paperless has several "matching" rules. It can look for specific words (Any, All, Exact) or use its "AI brain" to guess the category based on where you've filed similar things before.</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">Machine Learning</h2>
+        <p>The "Neural" matching algorithm is like a student who has read every book in the library. Over time, it learns that documents with "Utility Bill" and "Electric" almost always get the "House" tag.</p>
+      </div>
+    </div>
+
+    <!-- Group Chat Animation -->
+    <div class="section-title animate-in">
+      <h3>The Brainstorming Session</h3>
+      <p>Watch how the different filing assistants work together to suggest tags.</p>
+    </div>
+
+    <div class="chat-window animate-in" id="chat-module5">
+      <div class="chat-messages">
+        <div class="chat-message" data-sender="scanner" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-3)">S</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-3)">Document Scanner</span>
+            <p>I found a new document! It's full of text about "Amazon" and "Kindle".</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="rule-genie" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-1)">G</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-1)">Rule Assistant</span>
+            <p>I have a simple rule: if "Amazon" is present, tag it as "Shopping".</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="ai-brain" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-accent)">A</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-accent)">AI Classifier</span>
+            <p>Wait! Based on his past 50 Amazon receipts, this looks 98% like a "Tax Deduction" expense. Should we use that too?</p>
+          </div>
+        </div>
+        <div class="chat-message" data-sender="librarian" style="display:none">
+          <div class="chat-avatar" style="background: var(--color-actor-2)">L</div>
+          <div class="chat-bubble">
+            <span class="chat-sender" style="color: var(--color-actor-2)">The Librarian</span>
+            <p>Applying both! "Shopping" (by rule) and "Tax" (by AI intuition).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-typing" id="chat-module5-typing" style="display:none">
+        <div class="chat-avatar" id="chat-module5-typing-avatar">?</div>
+        <div class="chat-typing-dots">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+      </div>
+
+      <div class="chat-controls">
+        <button class="btn chat-next-btn">Next Brainstorm</button>
+        <button class="btn btn-secondary chat-all-btn">Play All</button>
+        <button class="btn btn-secondary chat-reset-btn">Reset</button>
+        <span class="chat-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>The AI Hand-off</h3>
+      <p>Classification isn't magic — it's a call to a specialized "brain" model.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/views.py (logic)</span>
+        <pre><code>
+<span class="code-line"><span class="code-keyword">from</span> documents.classifier <span class="code-keyword">import</span> load_classifier</span>
+<span class="code-line"></span>
+<span class="code-line">classifier = load_classifier()</span>
+<span class="code-line">suggestions = classifier.predict(document_text)</span>
+<span class="code-line"><span class="code-comment"># suggestions will contain [TagId1, TagId2...]</span></span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">Import the tool that knows how to load our trained "brain"...</p>
+          <p class="tl">Wake up the librarian's assistant (the classifier)...</p>
+          <p class="tl">Give him the text we found earlier and ask him to "predict" where this document belongs!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>Librarian Quiz</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module5">
+      <div class="quiz-question-block"
+           data-correct="option-b"
+           data-explanation-right="Correct. The 'Neural' algorithm is a Machine Learning model that studies your past behavior to predict future tags."
+           data-explanation-wrong="Not quite. 'Exact' matching only works if the words match perfectly. The 'learning' part comes from the Neural algorithm.">
+        <h3 class="quiz-question">Which matching algorithm "learns" from your previous filing habits?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Exact Match</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Neural (Machine Learning)</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>Any Word Match</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module5')">Check Answers</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module5')">Try Again</button>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-6">
+  <div class="container">
+    <div class="hero-visual animate-in">
+      <h1 class="hero-title">Automating <span class="text-accent underline">Everything</span></h1>
+      <p class="hero-subtitle">The final step: turning your factory into a self-driving machine.</p>
+    </div>
+
+    <div class="grid grid-2 stagger-children">
+      <div class="card animate-in">
+        <h2 class="card-title">The Digital Butler</h2>
+        <p>A <span class="term" data-definition="A set of automated steps that run when certain conditions are met — like an 'If This Then That' rule for your files.">Workflow</span> is like a butler who knows exactly how you like your mail organized. He checks every incoming letter and says, "Ah, an electricity bill! I'll put this in the House folder and mark it as Urgent."</p>
+      </div>
+      <div class="card animate-in">
+        <h2 class="card-title">Triggers</h2>
+        <p>A "Trigger" is the event that makes the butler start moving. Common triggers include a new file landing in a folder, a new email arriving, or even you manually updating a document.</p>
+      </div>
+    </div>
+
+    <!-- Data Flow Animation -->
+    <div class="section-title animate-in">
+      <h3>The Workflow Butler in Action</h3>
+      <p>Watch as a document arrives and triggers a complex set of "chore" instructions.</p>
+    </div>
+
+    <div class="flow-animation animate-in" data-steps='[
+      {"highlight":"flow-m6-actor-1","label":"An email arrives with a &apos;Bank Statement&apos; attachment."},
+      {"highlight":"flow-m6-actor-2","label":"The Workflow Trigger detects the &apos;Bank&apos; keyword.","packet":true,"from":"m6-actor-1","to":"m6-actor-2"},
+      {"highlight":"flow-m6-actor-3","label":"The Butler &apos;overrides&apos; the default settings for this document.","packet":true,"from":"m6-actor-2","to":"m3-actor-3"},
+      {"highlight":"flow-m6-actor-4","label":"The document is filed with the &apos;Finance&apos; tag and assigned to the &apos;Accountant&apos;.","packet":true,"from":"m3-actor-3","to":"flow-m6-actor-4"}
+    ]'>
+      <div class="flow-actors">
+        <div class="flow-actor" id="flow-m6-actor-1">
+          <div class="flow-actor-icon">📧</div>
+          <span>Email Inbox</span>
+        </div>
+        <div class="flow-actor" id="flow-m6-actor-2">
+          <div class="flow-actor-icon">⚡</div>
+          <span>Trigger</span>
+        </div>
+        <div class="flow-actor" id="flow-m6-actor-3">
+          <div class="flow-actor-icon">🤵</div>
+          <span>Workflow Butler</span>
+        </div>
+        <div class="flow-actor" id="flow-m6-actor-4">
+          <div class="flow-actor-icon">📦</div>
+          <span>Final Archive</span>
+        </div>
+      </div>
+      <div class="flow-packet" id="flow-packet-m6"></div>
+      <div class="flow-step-label" id="flow-label-m6">Click "Next Step" to start delegation</div>
+      <div class="flow-controls">
+        <button class="btn flow-next-btn">Next Step</button>
+        <button class="btn btn-secondary flow-reset-btn">Reset Butler</button>
+        <span class="flow-progress"></span>
+      </div>
+    </div>
+
+    <!-- Code Translation -->
+    <div class="section-title animate-in">
+      <h3>The Rules of Delegation</h3>
+      <p>Inside the code, workflows are "plugins" that can change a document's metadata on the fly.</p>
+    </div>
+
+    <div class="translation-block animate-in">
+      <div class="translation-code">
+        <span class="translation-label">src/documents/consumer.py (workflows)</span>
+        <pre><code>
+<span class="code-line">overrides, msg = run_workflows(</span>
+<span class="code-line">    trigger_type=WorkflowTrigger.WorkflowTriggerType.CONSUMPTION,</span>
+<span class="code-line">    document=self.input_doc,</span>
+<span class="code-line">)</span>
+<span class="code-line"><span class="code-keyword">if</span> overrides:</span>
+<span class="code-line">    self.metadata.update(overrides)</span>
+        </code></pre>
+      </div>
+      <div class="translation-english">
+        <span class="translation-label">PLAIN ENGLISH</span>
+        <div class="translation-lines">
+          <p class="tl">Check if any "Chore Lists" (Workflows) match this newly arrived document...</p>
+          <p class="tl">Ask the butler for any special instructions (overrides) for this file type...</p>
+          <p class="tl">If the butler has instructions, update the document's record before we save it to the final archive.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Callout -->
+    <div class="callout callout-accent animate-in">
+      <div class="callout-icon">🏆</div>
+      <div class="callout-content">
+        <strong class="callout-title">The Grand Finale!</strong>
+        <p>By understanding how data flows, how the command center talks, and how the butler automates chores, you are now a master of the Paperless-ngx magic factory.</p>
+        <p><strong>Next move:</strong> Try adding a new "Pre-consume" script to your own installation — you now know exactly where it fits in the factory line!</p>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section-title animate-in">
+      <h3>The Master Supervisor Exam</h3>
+    </div>
+    <div class="quiz-container animate-in" id="quiz-module6">
+      <div class="quiz-question-block"
+           data-correct="option-c"
+           data-explanation-right="Exactly! Workflows combined with Triggers give you the 'If This Then That' power over your documents."
+           data-explanation-wrong="Not quite. While a script *could* do this, the built-in, easy way to handle 'if this then that' is using a Workflow.">
+        <h3 class="quiz-question">Which feature would you use to automatically tag every document from 'Amazon' as 'Books'?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>A custom OCR engine</span>
+          </button>
+          <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>A browser extension</span>
+          </button>
+          <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+            <div class="quiz-option-radio"></div>
+            <span>A Workflow Trigger</span>
+          </button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+      <button class="btn quiz-check-btn" onclick="checkQuiz('quiz-module6')">Final Check</button>
+      <button class="btn btn-secondary quiz-reset-btn" onclick="resetQuiz('quiz-module6')">Re-examine</button>
+    </div>
+
+    <div class="finish-line animate-in" style="text-align: center; padding: var(--space-12) 0;">
+       <h2 style="font-size: var(--text-3xl); margin-bottom: var(--space-4);">Congratulations! 🎉</h2>
+       <p style="color: var(--color-text-muted);">You've completed the Paperless-ngx Masterclass.</p>
+       <a href="#module-1" class="btn" style="margin-top: var(--space-6); display: inline-block;">Back to Start</a>
+    </div>
+
+  </div>
+</section>
+  </main>
+
+</body>
+</html>
